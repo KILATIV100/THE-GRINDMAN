@@ -1,0 +1,171 @@
+{
+  "general": {
+    "continue_shopping": "Продовжити покупки",
+    "search": {
+      "title": "Пошук",
+      "placeholder": "Шукати в магазині",
+      "search": "Шукати",
+      "no_results": "Нічого не знайдено для \"{{ terms }}\"",
+      "results_for": "{{ count }} результатів для \"{{ terms }}\""
+    },
+    "404": {
+      "title": "404",
+      "subtext": "Сторінку не знайдено",
+      "link": "Продовжити покупки"
+    },
+    "pagination": {
+      "previous": "Попередня",
+      "next": "Наступна"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Перейти до вмісту",
+    "close": "Закрити",
+    "refresh_page": "Вибір опції оновлює сторінку."
+  },
+  "sections": {
+    "header": {
+      "menu": "Меню"
+    },
+    "cart": {
+      "title": "Ваш кошик",
+      "view_cart": "Переглянути кошик",
+      "empty": "Ваш кошик порожній",
+      "subtotal": "Проміжний підсумок",
+      "checkout": "Оформити замовлення",
+      "update": "Оновити",
+      "remove_title": "Видалити {{ title }}",
+      "taxes_and_shipping_at_checkout": "Податки та доставка розраховуються при оформленні",
+      "headings": {
+        "product": "Товар",
+        "quantity": "Кількість",
+        "total": "Всього"
+      },
+      "cart_error": "Виникла помилка при додаванні до кошика. Спробуйте ще раз.",
+      "cart_quantity_error_html": "Ви можете додати лише [quantity] одиниць цього товару."
+    },
+    "featured_collection": {
+      "view_all": "Переглянути все"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Додати до кошика",
+      "sold_out": "Розпродано",
+      "unavailable": "Недоступно",
+      "on_sale": "Розпродаж",
+      "quantity": "Кількість",
+      "media": {
+        "image_available": "Зображення {{ index }} тепер доступне в галереї"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Колекції",
+      "no_matches": "На жаль, у цій колекції немає товарів"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Читати далі",
+      "by_author": "від {{ author }}",
+      "tags": "Теги",
+      "back_to_blog": "Назад до {{ title }}"
+    },
+    "comments": {
+      "title": "Коментарі",
+      "leave_comment": "Залишити коментар",
+      "name": "Ім'я",
+      "email": "Email",
+      "message": "Повідомлення",
+      "post": "Опублікувати коментар"
+    }
+  },
+  "newsletter": {
+    "email_placeholder": "Введіть ваш email",
+    "subscribe": "Підписатися",
+    "success": "Дякуємо за підписку!"
+  },
+  "customer": {
+    "account": {
+      "title": "Акаунт",
+      "details": "Деталі акаунту",
+      "view_addresses": "Переглянути адреси",
+      "return": "Повернутися до акаунту"
+    },
+    "log_out": "Вийти",
+    "login": {
+      "title": "Вхід",
+      "email": "Email",
+      "password": "Пароль",
+      "sign_in": "Увійти",
+      "forgot_password": "Забули пароль?",
+      "new_customer": "Новий клієнт?",
+      "create_account": "Створити акаунт"
+    },
+    "register": {
+      "title": "Створити акаунт",
+      "first_name": "Ім'я",
+      "last_name": "Прізвище",
+      "email": "Email",
+      "password": "Пароль",
+      "submit": "Створити",
+      "have_account": "Вже маєте акаунт?"
+    },
+    "orders": {
+      "title": "Історія замовлень",
+      "order_number": "Замовлення",
+      "date": "Дата",
+      "payment_status": "Статус оплати",
+      "fulfillment_status": "Статус виконання",
+      "total": "Всього",
+      "none": "Ви ще не робили замовлень."
+    },
+    "order": {
+      "title": "Замовлення {{ name }}",
+      "date_html": "Створено {{ date }}",
+      "cancelled_on": "Замовлення скасовано {{ date }}",
+      "cancelled_reason": "Причина: {{ reason }}",
+      "product": "Товар",
+      "sku": "Артикул",
+      "price": "Ціна",
+      "quantity": "Кількість",
+      "total": "Всього",
+      "fulfilled_at_html": "Виконано {{ date }}",
+      "subtotal": "Проміжний підсумок",
+      "discount": "Знижка",
+      "shipping": "Доставка",
+      "tax": "Податок",
+      "billing_address": "Адреса для рахунку",
+      "shipping_address": "Адреса доставки",
+      "payment_status": "Статус оплати",
+      "fulfillment_status": "Статус виконання"
+    },
+    "addresses": {
+      "title": "Адреси",
+      "add_new": "Додати нову адресу",
+      "first_name": "Ім'я",
+      "last_name": "Прізвище",
+      "company": "Компанія",
+      "address1": "Адреса",
+      "address2": "Квартира, офіс тощо",
+      "city": "Місто",
+      "country": "Країна/регіон",
+      "province": "Область",
+      "zip": "Поштовий індекс",
+      "phone": "Телефон",
+      "set_default": "Встановити як адресу за замовчуванням",
+      "add": "Додати адресу",
+      "default": "За замовчуванням",
+      "edit": "Редагувати",
+      "delete": "Видалити"
+    }
+  },
+  "footer": {
+    "copyright": "Всі права захищені."
+  },
+  "onboarding": {
+    "product_title": "Приклад назви товару"
+  }
+}

@@ -1,0 +1,48 @@
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <section class="product-recommendations page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="product-recommendations__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="product-recommendations__grid" style="--columns: {{ section.settings.columns }};">
+      {%- for product in recommendations.products limit: section.settings.products_to_show -%}
+        <div class="product-recommendations__item">
+          {% render 'product-card', product: product %}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "class": "section-product-recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "You may also like",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Columns"
+    }
+  ]
+}
+{% endschema %}

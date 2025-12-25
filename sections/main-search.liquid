@@ -1,0 +1,62 @@
+<section class="search page-width">
+  <h1 class="search__title">{{ 'general.search.title' | t }}</h1>
+
+  <form action="{{ routes.search_url }}" method="get" class="search__form" role="search">
+    <div class="search__form-field">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        class="search__input"
+      >
+      <button type="submit" class="search__button button">{{ 'general.search.search' | t }}</button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p class="search__no-results">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p class="search__results-count">{{ 'general.search.results_for' | t: terms: search.terms, count: search.results_count }}</p>
+      <div class="search__results">
+        {%- for item in search.results -%}
+          <div class="search__result">
+            {%- if item.featured_image -%}
+              <a href="{{ item.url }}" class="search__result-image">
+                {{ item.featured_image | image_url: width: 200 | image_tag: loading: 'lazy' }}
+              </a>
+            {%- endif -%}
+            <div class="search__result-content">
+              <h3 class="search__result-title">
+                <a href="{{ item.url }}">{{ item.title }}</a>
+              </h3>
+              {%- if item.object_type == 'product' -%}
+                <p class="search__result-price">{{ item.price | money }}</p>
+              {%- endif -%}
+              {%- if item.content != blank -%}
+                <p class="search__result-excerpt">{{ item.content | strip_html | truncatewords: 20 }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if search.results_count > 12 -%}
+        {%- paginate search.results by 12 -%}
+          <nav class="search__pagination pagination" role="navigation">
+            {{ paginate | default_pagination }}
+          </nav>
+        {%- endpaginate -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

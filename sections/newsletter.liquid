@@ -1,0 +1,79 @@
+<section class="newsletter color-{{ section.settings.color_scheme }}">
+  <div class="newsletter__wrapper page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="newsletter__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="newsletter__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {% form 'customer', class: 'newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter__form-field">
+        <input
+          type="email"
+          name="contact[email]"
+          class="newsletter__input"
+          value="{{ form.email }}"
+          aria-required="true"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          placeholder="{{ 'newsletter.email_placeholder' | t }}"
+          required
+        >
+        <button type="submit" class="newsletter__button button" name="commit">
+          {{ 'newsletter.subscribe' | t }}
+        </button>
+      </div>
+      {%- if form.errors -%}
+        <p class="newsletter__error">{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
+      {%- endif -%}
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter__success">{{ 'newsletter.success' | t }}</p>
+      {%- endif -%}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Subscribe to our newsletter",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "default": "Get the latest updates and offers",
+      "label": "Subheading"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "background",
+          "label": "Background"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ],
+      "default": "background",
+      "label": "Color scheme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

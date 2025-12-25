@@ -1,0 +1,77 @@
+<div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__content" role="dialog" aria-modal="true" aria-label="{{ 'sections.cart.title' | t }}">
+    <header class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
+      <button class="cart-drawer__close" data-cart-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cart-drawer__body" id="cart-drawer-body">
+      {%- if cart != empty -%}
+        <ul class="cart-drawer__items" role="list">
+          {%- for item in cart.items -%}
+            <li class="cart-drawer__item">
+              <a href="{{ item.url }}" class="cart-drawer__item-image">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 80 | image_tag: loading: 'lazy' }}
+                {%- endif -%}
+              </a>
+              <div class="cart-drawer__item-details">
+                <a href="{{ item.url }}" class="cart-drawer__item-name">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <p class="cart-drawer__item-price">{{ item.price | money }}</p>
+                <div class="cart-drawer__item-quantity">
+                  <label class="visually-hidden" for="CartDrawerQuantity-{{ item.index | plus: 1 }}">{{ 'products.product.quantity' | t }}</label>
+                  <input
+                    type="number"
+                    id="CartDrawerQuantity-{{ item.index | plus: 1 }}"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    class="cart-drawer__quantity-input"
+                    data-line="{{ item.index | plus: 1 }}"
+                  >
+                </div>
+              </div>
+              <button class="cart-drawer__item-remove" data-line="{{ item.index | plus: 1 }}" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="cart-drawer__empty">{{ 'sections.cart.empty' | t }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if cart != empty -%}
+      <footer class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>{{ 'sections.cart.subtotal' | t }}</span>
+          <span id="cart-drawer-subtotal">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-drawer__taxes-note">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+        <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart button button--secondary">
+          {{ 'sections.cart.view_cart' | t }}
+        </a>
+        <a href="/checkout" class="cart-drawer__checkout button">
+          {{ 'sections.cart.checkout' | t }}
+        </a>
+      </footer>
+    {%- else -%}
+      <footer class="cart-drawer__footer">
+        <a href="{{ routes.all_products_collection_url }}" class="cart-drawer__continue button">
+          {{ 'general.continue_shopping' | t }}
+        </a>
+      </footer>
+    {%- endif -%}
+  </div>
+</div>

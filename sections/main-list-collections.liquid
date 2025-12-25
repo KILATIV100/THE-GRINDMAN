@@ -1,0 +1,30 @@
+<section class="list-collections page-width">
+  <h1 class="list-collections__title">{{ 'collections.general.title' | t }}</h1>
+
+  <div class="list-collections__grid">
+    {%- for collection in collections -%}
+      <div class="list-collections__item">
+        <a href="{{ collection.url }}" class="list-collections__link">
+          {%- if collection.image -%}
+            <div class="list-collections__image">
+              {{ collection.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- elsif collection.products.first -%}
+            <div class="list-collections__image">
+              {{ collection.products.first.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            </div>
+          {%- endif -%}
+          <h2 class="list-collections__name">{{ collection.title }}</h2>
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "class": "section-main-list-collections",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 16,
+        "columns": 4
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main"
+  ]
+}

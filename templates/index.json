@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Welcome to THE GRINDMAN",
+        "subheading": "Your ultimate shopping destination"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Featured Products",
+        "products_to_show": 8
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Subscribe to our newsletter",
+        "subheading": "Get the latest updates and offers"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-collection",
+    "newsletter"
+  ]
+}

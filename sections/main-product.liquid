@@ -1,0 +1,118 @@
+<section class="product page-width">
+  <div class="product__wrapper">
+    <div class="product__media">
+      {%- if product.featured_media -%}
+        <div class="product__media-main">
+          {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'eager', class: 'product__image' }}
+        </div>
+      {%- endif -%}
+
+      {%- if product.media.size > 1 -%}
+        <div class="product__media-thumbnails">
+          {%- for media in product.media -%}
+            <button class="product__media-thumbnail{% if forloop.first %} active{% endif %}" data-media-id="{{ media.id }}">
+              {{ media | image_url: width: 100 | image_tag: loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      <h1 class="product__title">{{ product.title }}</h1>
+
+      <div class="product__price">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="product__price-compare">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+        <span class="product__price-current">{{ product.price | money }}</span>
+      </div>
+
+      {%- form 'product', product, class: 'product__form', id: 'product-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="product__option">
+              <label class="product__option-label" for="Option-{{ forloop.index }}">
+                {{ option.name }}
+              </label>
+              <select
+                id="Option-{{ forloop.index }}"
+                class="product__option-select"
+                name="options[{{ option.name | escape }}]"
+              >
+                {%- for value in option.values -%}
+                  <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
+                    {{ value }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="product__quantity">
+          <label class="product__quantity-label" for="Quantity">{{ 'products.product.quantity' | t }}</label>
+          <input type="number" id="Quantity" name="quantity" value="1" min="1" class="product__quantity-input">
+        </div>
+
+        <button
+          type="submit"
+          name="add"
+          class="product__submit button"
+          {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+        >
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="product__description rte">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('product-form');
+    const selects = form.querySelectorAll('.product__option-select');
+
+    selects.forEach(function(select) {
+      select.addEventListener('change', function() {
+        const options = Array.from(selects).map(s => s.value);
+        const variants = {{ product.variants | json }};
+
+        const variant = variants.find(function(v) {
+          return v.options.every((opt, i) => opt === options[i]);
+        });
+
+        if (variant) {
+          form.querySelector('input[name="id"]').value = variant.id;
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Enable sticky product information"
+    }
+  ]
+}
+{% endschema %}

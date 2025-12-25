@@ -1,0 +1,25 @@
+{
+  "current": {
+    "colors_text": "#121212",
+    "colors_background": "#FFFFFF",
+    "colors_accent": "#121212",
+    "colors_button": "#121212",
+    "colors_button_text": "#FFFFFF",
+    "type_header_font": "assistant_n4",
+    "type_body_font": "assistant_n4",
+    "type_body_font_size": 16,
+    "page_width": 1200,
+    "logo_width": 100,
+    "cart_type": "drawer",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}
